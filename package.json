@@ -1,0 +1,59 @@
+{
+  "name": "school",
+  "version": "1.0.0",
+  "description": "A cross-platform desktop application for school management.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "cross-env NODE_ENV=production vite build",
+    "rebuild-native": "electron-builder install-app-deps --arch x64",
+    "dist": "npm run build && npm run rebuild-native && electron-builder"
+  },
+  "build": {
+    "appId": "com.oscanrise.schoolapp",
+    "productName": "School Management App",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "main.js",
+      "preload.js",
+      "database.js",
+      "node_modules/sqlite3/**/*"
+    ],
+    "asarUnpack": [
+      "node_modules/sqlite3/**",
+      "preload.js"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "dist/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-hot-toast": "^2.6.0",
+    "react-router-dom": "^6.26.2",
+    "react-select": "^5.10.2",
+    "react-to-print": "^2.14.15",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^8.2.2",
+    "cross-env": "^10.1.0",
+    "electron": "^32.0.0",
+    "electron-builder": "^26.0.12",
+    "electron-rebuild": "^3.2.9",
+    "vite": "^5.4.8",
+    "wait-on": "^7.0.0"
+  }
+}
